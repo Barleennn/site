@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>26.02.2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #f5f5f5;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Abstract floating shapes */
+        .abstract-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.15;
+            filter: blur(1px);
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            border: 2px solid #e94560;
+            border-radius: 50%;
+            top: 10%;
+            left: -100px;
+            animation: float-rotate 20s infinite linear;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, transparent 50%, rgba(233, 69, 96, 0.3) 50%);
+            bottom: 20%;
+            right: -50px;
+            animation: float-rotate 25s infinite linear reverse;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(255,255,255,0.2);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            animation: pulse-shape 8s infinite ease-in-out;
+        }
+
+        .shape-4 {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 30%;
+            right: 20%;
+            animation: float-vertical 15s infinite ease-in-out;
+        }
+
+        @keyframes float-rotate {
+            from { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
+        }
+
+        @keyframes pulse-shape {
+            0%, 100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); opacity: 0.15; }
+            50% { transform: translate(-50%, -50%) rotate(45deg) scale(1.2); opacity: 0.25; }
+        }
+
+        @keyframes float-vertical {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.3); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            opacity: 0;
+            animation: gentleFadeIn 2s ease forwards;
+        }
+
+        @keyframes gentleFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .date-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.8rem 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 400;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #e94560 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+        }
+
+        .age-highlight {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            color: #e94560;
+            margin: 1rem 0;
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            animation: gentleBounce 2s infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* Personal Quote Section */
+        .personal-quote-section {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .personal-quote-container {
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            padding: 3rem;
+            border: 1px solid rgba(233, 69, 96, 0.2);
+            border-radius: 20px;
+            background: rgba(233, 69, 96, 0.03);
+        }
+
+        .quote-decoration {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0.3;
+        }
+
+        .quote-decoration.top-left {
+            top: 20px;
+            left: 20px;
+            border-top: 2px solid #e94560;
+            border-left: 2px solid #e94560;
+        }
+
+        .quote-decoration.top-right {
+            top: 20px;
+            right: 20px;
+            border-top: 2px solid #e94560;
+            border-right: 2px solid #e94560;
+        }
+
+        .quote-decoration.bottom-left {
+            bottom: 20px;
+            left: 20px;
+            border-bottom: 2px solid #e94560;
+            border-left: 2px solid #e94560;
+        }
+
+        .quote-decoration.bottom-right {
+            bottom: 20px;
+            right: 20px;
+            border-bottom: 2px solid #e94560;
+            border-right: 2px solid #e94560;
+        }
+
+        .personal-quote {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            line-height: 1.8;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .personal-quote.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .personal-quote .highlight {
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        /* Quotes Section */
+        .quotes-section {
+            padding: 6rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e94560, transparent);
+            margin: 1rem auto;
+        }
+
+        .quotes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .quotes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quote-card {
+            background: rgba(255,255,255,0.02);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .quote-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quote-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(233, 69, 96, 0.5), transparent);
+            transform: scaleX(0);
+            transition: transform 0.6s ease;
+        }
+
+        .quote-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(233, 69, 96, 0.2);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .quote-icon {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 1rem;
+            opacity: 0.4;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+            text-align: right;
+        }
+
+        /* Compliments Section */
+        .compliments-section {
+            padding: 6rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .compliment-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+
+        .compliment-item:hover {
+            border-color: rgba(233, 69, 96, 0.1);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .compliment-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .compliment-item:nth-child(even) {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .compliment-item:nth-child(even) .compliment-icon {
+            margin-right: 0;
+            margin-left: 1.5rem;
+        }
+
+        .compliment-icon {
+            margin-right: 1.5rem;
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .compliment-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: #e94560;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .compliment-item:hover .compliment-icon {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+            transform: rotate(10deg);
+        }
+
+        .compliment-text {
+            font-size: 1.4rem;
+            line-height: 1.5;
+        }
+
+        .compliment-text strong {
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        /* Final Section */
+        .final-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-message {
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .final-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .final-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            transition: all 0.8s ease;
+        }
+
+        .final-message:hover h2 {
+            text-shadow: 0 0 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .final-message p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .signature {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #e94560;
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.3s;
+        }
+
+        .final-message.visible .signature {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Abstract particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -10px) rotate(90deg); }
+            50% { transform: translate(0, -20px) rotate(180deg); }
+            75% { transform: translate(-10px, -10px) rotate(270deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .compliment-item,
+            .compliment-item:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            .compliment-item:nth-child(even) .compliment-icon,
+            .compliment-icon {
+                margin: 0 0 1rem 0;
+            }
+            .shape-1, .shape-2, .shape-3, .shape-4 {
+                display: none;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Abstract Shapes Background -->
+    <div class="abstract-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="date-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                26 Февраля 2026
+            </div>
+            <h1>С Днём Рождения</h1>
+            <div class="age-highlight">21</div>
+            <p class="subtitle">Новая глава</p>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Personal Quote Section -->
+    <section class="personal-quote-section">
+        <div class="personal-quote-container">
+            <div class="quote-decoration top-left"></div>
+            <div class="quote-decoration top-right"></div>
+            <div class="quote-decoration bottom-left"></div>
+            <div class="quote-decoration bottom-right"></div>
+            <div class="personal-quote">
+                Дорогой человек, сказать бы хотелось,<br>
+                <span class="highlight">Дружба с тобой — огромная честь.</span><br>
+                Спасибо тебе, от чистого сердца,<br>
+                Просто спасибо, <span class="highlight">за то что ты есть</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Section -->
+    <section class="quotes-section">
+        <h2 class="section-title">Размышления</h2>
+        <div class="quotes-grid">
+            <div class="quote-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+                </svg>
+                <p class="quote-text">В 21 год жизнь только начинает раскрывать свои секреты. Ты стоишь на пороге невероятных открытий.</p>
+                <p class="quote-author">— Впереди всё лучшее</p>
+            </div>
+            <div class="quote-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <p class="quote-text">Некоторые люди входят в нашу жизнь как весна — всё вокруг расцветает.</p>
+                <p class="quote-author">— Ты именно такая</p>
+            </div>
+            <div class="quote-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <p class="quote-text">Настоящая красота не требует доказательств. Она просто есть — в твоём смехе, в твоих мыслях, в том, как ты смотришь на мир.</p>
+                <p class="quote-author">— Это факт</p>
+            </div>
+            <div class="quote-card">
+                <svg class="quote-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <p class="quote-text">Ты — напоминание о том, что в мире есть добро, свет и всё прекрасное.</p>
+                <p class="quote-author">— Просто правда</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliments Section -->
+    <section class="compliments-section">
+        <h2 class="section-title">Суть</h2>
+
+        <div class="compliment-item">
+            <div class="compliment-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </div>
+            <div class="compliment-text">
+                Ты невероятно <strong>красивая</strong> — и это заметно с первого взгляда. Но настоящая магия в том, что красота твоя только усиливается, когда люди узнают тебя ближе.
+            </div>
+        </div>
+
+        <div class="compliment-item">
+            <div class="compliment-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                </svg>
+            </div>
+            <div class="compliment-text">
+                За время нашего общения я увидел, какой ты <strong>светлый и добрый</strong> человек. Это редкость, которую нужно ценить.
+            </div>
+        </div>
+
+        <div class="compliment-item">
+            <div class="compliment-icon">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+            </div>
+            <div class="compliment-text">
+                Тебе 21 — возраст, полный <strong>возможностей</strong>. У тебя всё впереди, и я искренне верю, что ты достигнешь всего, о чём мечтаешь.
+            </div>
+        </div>
+
+        <div class="compliment-item">
+            <div class="compliment-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+            </div>
+            <div class="compliment-text">
+                Ты <strong>вдохновляешь</strong> просто своим присутствием. Способность делать мир вокруг лучше — это дар, которым ты обладаешь.
+            </div>
+        </div>
+
+        <div class="compliment-item">
+            <div class="compliment-icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="8" y1="15" x2="16" y2="15"/>
+                    <line x1="9" y1="9" x2="9.01" y2="9"/>
+                    <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+            </div>
+            <div class="compliment-text">
+                Ты <strong>интересная</strong>. С тобой хочется разговаривать часами, потому что в тебе столько глубины, юмора и неожиданных граней.
+            </div>
+        </div>
+
+        <div class="compliment-item">
+            <div class="compliment-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <div class="compliment-text">
+                Ты — <strong>редкость</strong>. Красота + ум + доброта + характер. Такое сочетание встречается нечасто.
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Section -->
+    <section class="final-section">
+        <div class="final-message">
+            <h2>С Днём Рождения</h2>
+            <p>
+                С 21-летием! Пусть этот год станет временем настоящих открытий, радостных встреч и достижения всего, о чём ты мечтаешь.
+            </p>
+            <p>
+                Рад, что мы познакомились. Ты — человек, с которым легко и интересно, и я ценю наше общение.
+            </p>
+            <p>
+                Желаю тебе оставаться собой: искренней, яркой и неповторимой. Пусть рядом будут только те, кто заслуживает твоего света.
+            </p>
+            <div class="signature">
+                С уважением,<br>
+                Твой друг
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create abstract floating particles
+        const particleShapes = ['circle', 'square', 'triangle'];
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 20 + 10;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.border = '1px solid rgba(233, 69, 96, 0.2)';
+            particle.style.animation = `float-particle ${Math.random() * 10 + 10}s infinite linear`;
+
+            const shape = particleShapes[Math.floor(Math.random() * particleShapes.length)];
+            if (shape === 'circle') {
+                particle.style.borderRadius = '50%';
+            } else if (shape === 'triangle') {
+                particle.style.width = '0';
+                particle.style.height = '0';
+                particle.style.borderLeft = size/2 + 'px solid transparent';
+                particle.style.borderRight = size/2 + 'px solid transparent';
+                particle.style.borderBottom = size + 'px solid rgba(233, 69, 96, 0.1)';
+                particle.style.borderTop = 'none';
+            }
+
+            document.body.appendChild(particle);
+        }
+
+        for (let i = 0; i < 5; i++) {
+            createParticle();
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.personal-quote, .section-title, .quote-card, .compliment-item, .final-message').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stagger animation for quote cards
+        const quoteCards = document.querySelectorAll('.quote-card');
+        quoteCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.15}s`;
+        });
+
+        // Stagger animation for compliments
+        const compliments = document.querySelectorAll('.compliment-item');
+        compliments.forEach((item, index) => {
+            item.style.transitionDelay = `${index * 0.1}s`;
+        });
+
+        // Parallax effect for stars
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                const speed = 0.2 + (index % 5) * 0.05;
+                star.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Mouse move effect for shapes
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 10;
+                const xOffset = (0.5 - x) * speed;
+                const yOffset = (0.5 - y) * speed;
+                shape.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
